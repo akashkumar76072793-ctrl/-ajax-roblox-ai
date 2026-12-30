@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJAX ROBLOX AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a24;--panel:#171439;--lime:#b6ff3b;--pink:#ff3ea5;--cyan:#35e0ff;--text:#f1efff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Chakra Petch',sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
+h1{font-size:clamp(2rem,8vw,3.6rem);margin:0;line-height:1;text-shadow:0 0 18px var(--pink)}h2{margin:0 0 8px;font-size:1.2rem}
+.cube{width:64px;height:64px;flex:none;margin-right:16px;background:var(--lime);box-shadow:12px 12px 0 var(--pink),0 0 40px var(--cyan);transform:rotate(-8deg) skewY(4deg)}
+section{background:var(--panel);border:2px solid #37307a;border-radius:6px;padding:16px;margin:16px 0}
+label{display:block;margin:8px 0}textarea,select,input{width:100%;padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--cyan);border-radius:4px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+button,.dl{display:inline-block;margin:8px 8px 0 0;padding:12px 18px;font:700 1rem 'Chakra Petch',sans-serif;background:var(--lime);color:#111;border:0;border-radius:4px;box-shadow:0 5px 0 #5c8a10;cursor:pointer;text-decoration:none}
+button:active{transform:translateY(4px);box-shadow:none}button:disabled{opacity:.4;cursor:wait}:focus-visible{outline:3px solid var(--cyan)}
+img,video{max-width:100%;max-height:70vh;border-radius:4px}.scene img,.scene video{max-height:260px}
+#status{position:sticky;bottom:0;background:var(--pink);color:#111;padding:10px;font-weight:700}#status:empty{display:none}
+</style></head><body><main>
+<header><h1>AJAX<br>ROBLOX AI</h1><div class="cube" aria-hidden="true"></div></header>
+<section><h2>Story and format</h2>
+<label>Story idea<textarea id="idea" rows="3" placeholder="A noob finds a secret portal under the obby"></textarea></label>
+<div class="row">
+<label>Length<select id="seconds"><option>10</option><option>15</option><option selected>30</option><option>60</option></select></label>
+<label>Format<select id="ratio"><option value="9:16">9:16 Shorts</option><option value="16:9">16:9 YouTube</option></select></label>
+<label>Voiceover<select id="lang"><option>English</option><option>Hindi</option></select></label></div></section>
+<section><h2>Character</h2>
+<label>Describe your hero<input id="hero" value="blocky toy-style boy, red hoodie, black cap, big smile"></label>
+<button data-act="character">Create character image</button>
+<label>Or upload your own image<input type="file" id="upload" accept="image/*"></label><div id="charOut"></div></section>
+<section><h2>Scenes</h2><button data-act="story">Write story</button><button data-act="scenes">Generate scene videos</button>
+<button data-act="animate">Animate character image only</button><div id="scenes"></div></section>
+<section><h2>Sound and export</h2>
+<label><input type="checkbox" id="music" checked style="width:auto"> Background music</label>
+<label><input type="checkbox" id="sfx" checked style="width:auto"> Sound effects</label>
+<button data-act="final">Make final video</button><div id="result"></div></section>
+<div id="status" role="status"></div>
+<p><small>Fan-made tool. Not affiliated with or endorsed by Roblox Corporation. Each generation costs Replicate credit.</small></p>
+</main><script src="app.js"></script></body></html>
